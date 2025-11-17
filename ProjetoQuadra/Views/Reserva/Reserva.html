@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadra+ — Reservas do Dia</title>
+  <link rel="stylesheet" href="Reserva.css">
+</head>
+<body>
+  <div class="moldura">
+
+    <header class="topo">
+      <div class="marca">
+        
+        <img class="logo" src="Imagens/Quadra (3).png" alt="Logo Quadra+">
+        <div>
+          <h1>Quadra+</h1>
+          <span class="subtitulo">Reservas do Dia</span>
+        </div>
+      </div>
+
+      <div class="usuario">
+        <div class="info">
+          <p><strong>Nome:</strong> (nome do usuário)</p>
+          <p><strong>Telefone:</strong> (telefone do usuário)</p>
+        </div>
+        
+        <img class="avatar" src="Imagens/icone-de-perfil-de-avatar-padrao-imagem-de-usuario-de-midia-social-icone-de-avatar-cinza-silhueta-de-perfil-em-branco-ilustracao-vetorial_561158-3383.avif" alt="Avatar do usuário">
+      </div>
+    </header>
+
+    
+    <main class="conteudo">
+      
+      <section class="cartao">
+        <h2>Reservas do Dia:</h2>
+        <div class="tabela">
+          <div class="cabeca">
+            <div>Horários</div>
+            <div>Quadra</div>
+            <div>Status</div>
+          </div>
+
+          <div class="linha">
+            <div>13:00</div>
+            <div>Areia</div>
+            <div><span class="etiqueta livre">Livre</span></div>
+          </div>
+
+          <div class="linha destacada">
+            <div>14:30</div>
+            <div>Madeira</div>
+            <div><span class="etiqueta ocupado">Ocupado</span></div>
+          </div>
+
+          <div class="linha destacada">
+            <div>16:00</div>
+            <div>Madeira</div>
+            <div><span class="etiqueta ocupado">Ocupado</span></div>
+          </div>
+
+          <div class="linha">
+            <div>17:30</div>
+            <div>Areia</div>
+            <div><span class="etiqueta livre">Livre</span></div>
+          </div>
+
+          <div class="linha">
+            <div>19:00</div>
+            <div>Madeira</div>
+            <div><span class="etiqueta livre">Livre</span></div>
+          </div>
+
+          <div class="linha">
+            <div>20:30</div>
+            <div>Madeira</div>
+            <div><span class="etiqueta livre">Livre</span></div>
+          </div>
+
+          <div class="linha destacada">
+            <div>22:00</div>
+            <div>Areia</div>
+            <div><span class="etiqueta ocupado">Ocupado</span></div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="cartao">
+        <h2>Histórico do usuário:</h2>
+        <div class="tabela historico">
+          <div class="cabeca">
+            <div>Dia</div>
+            <div>Horário</div>
+            <div>Status</div>
+          </div>
+
+          <div class="linha">
+            <div><span class="pílula">12/10/…</span></div>
+            <div>17:30</div>
+            <div>Concluída</div>
+          </div>
+
+          <div class="linha destacada">
+            <div><span class="pílula">18/11/…</span></div>
+            <div>19:00</div>
+            <div>Cancelada</div>
+          </div>
+
+          <div class="linha">
+            <div><span class="pílula">24/11/…</span></div>
+            <div>13:00</div>
+            <div>Confirmada</div>
+          </div>
+
+          <div class="linha">
+            <div><span class="pílula">07/12/…</span></div>
+            <div>16:00</div>
+            <div>Confirmada</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+    <footer class="rodape">
+        <div class="mini-quadras">
+            <button class="opcao-quadra @(Model.QuadraSelecionada.id_quadra == 6 ? " ativo" : "" )"
+                    type="button"
+          <figure title="Quadra 1 (Madeira)">
+          <img src="Imagens/piso-esportivo-madeira-flutuante-1.jpg" alt="Quadra 1">
+          <figcaption>Quadra 1</figcaption>
+          </figure>
+            </button>
+            <figure title="Quadra 2 (Areia)">
+                <button class="opcao-quadra @(Model.QuadraSelecionada.id_quadra == 5 ? " ativo" : "" )"
+                        type="button"
+          <img src="Imagens/volei-areia-1-1627309074.jpg" alt="Quadra 2">
+          <figcaption>Quadra 2</figcaption>
+            </figure>
+            <button>
+        </div>
+    </footer>
+
+  </div>
+</body>
+</html>

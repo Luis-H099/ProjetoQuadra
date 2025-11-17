@@ -1,0 +1,126 @@
+﻿@using System.Linq
+@{
+    Layout = "_Layout";
+}
+@model ReservasViewModel
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadra+ — Reservas do Dia</title>
+    <link rel="stylesheet" href="~/css/reserva.css"/>
+</head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadra+ — Reservas do Dia</title>
+    <link rel="stylesheet" href="~/css/reserva.css"/>
+</head>
+<body>
+    <div class="moldura">
+
+        <header class="topo">
+            <div class="marca">
+                <img class="logo" src="Imagens/Quadra (3).png" alt="Logo Quadra+">
+                <div>
+                    <h1>Quadra+</h1>
+                    <span class="subtitulo">Reservas do Dia</span>
+                </div>
+            </div>
+
+            <div class="usuario">
+                <div class="info">
+                    <p><strong>Nome:</strong> @(Model.Usuarios?.nome ?? "(nome do usuário)")</p>
+                </div>
+                <img class="avatar" src="Imagens/icone-de-perfil-de-avatar-padrao-imagem-de-usuario-de-midia-social-icone-de-avatar-cinza-silhueta-de-perfil-em-branco-ilustracao-vetorial_561158-3383.avif" alt="Avatar do usuário">
+            </div>
+        </header>
+
+        <main class="conteudo">
+            <section class="cartao">
+                <h2>Reservas do Dia:</h2>
+                <div class="tabela">
+                    <div class="cabeca">
+                        <div>Horários</div>
+                        <div>Quadra</div>
+                        <div>Status</div>
+                    </div>
+
+                    @if (Model.ReservasDoDia != null && Model.ReservasDoDia.Any())
+                    {
+                        @foreach (var reserva in Model.ReservasDoDia.OrderBy(r => r.hora_inicio))
+                        {
+                            {
+                                // Lógica C# para destacar
+                                TimeSpan horaAtual = DateTime.Now.TimeOfDay;
+                                bool jaPassou = horaAtual.TotalMinutes > reserva.hora_fim.TotalMinutes; 
+                                string classeLinha = jaPassou ? "linha" : "linha destacada";
+                                string nomeQuadra = reserva.Quadra?.nome ?? "N/A";
+                            
+                                // Renderização HTML
+                                @:<div class="@classeLinha">
+                                @:    <div>@reserva.hora_inicio.ToString(@"hh\:mm")</div>
+                                @:    <div>@nomeQuadra</div>
+                                @:    <div><span class="etiqueta @reserva.status.ToLower()">@reserva.status</span></div>
+                                @:</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <p class="aviso-vazio">Não há reservas ativas para hoje.</p>
+                    }
+                </div>
+            </section>
+
+            <section class="cartao">
+                <h2>Histórico do usuário:</h2> 
+                <div class="tabela historico">
+                    <div class="cabeca">
+                        <div>Dia</div>
+                        <div>Horário</div>
+                        <div>Status</div>
+                    </div>
+
+                    @if (Model.Reservas != null && Model.Reservas.Any())
+                    {
+                        @foreach (var historico in Model.Reservas.OrderByDescending(r => r.data_reserva))
+                        {
+                            string classeLinha = historico.status == "Cancelada" ? "linha destacada" : "linha";
+
+                            <div class="@classeLinha">
+                                <div><span class="pílula">@historico.data_reserva.ToString("dd/MM")/…</span></div>
+                                <div>@historico.hora_inicio.ToString(@"hh\:mm")</div>
+                                <div>@historico.status</div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="aviso-vazio">Histórico vazio para esta quadra.</p>
+                    }
+                </div>
+            </section>
+        </main>
+
+        <footer class="rodape">
+            <div class="mini-quadras">
+                
+                @if (Model.Quadras != null)
+                {
+                    @foreach (var quadra in Model.Quadras)
+                    {
+                        // Lógica para destacar a quadra ativa no rodapé
+                        string classeDestaque = (Model.QuadraSelecionada != null && quadra.id_quadra == Model.QuadraSelecionada.id_quadra) ? "ativa" : "";
+                        
+                        <figure title="@(quadra.nome ?? "N/A")" class="@classeDestaque">
+                            <img src="@quadra.~\lib\Imagens\icone-de-perfil (2).jpg" alt="@quadra.nome">
+                            <figcaption>@quadra.nome</figcaption>
+
+                            </figure>
+                    }
+                }
+            </div>
+        </footer>
+
+    </div>
+</body>
